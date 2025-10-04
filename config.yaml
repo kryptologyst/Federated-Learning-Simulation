@@ -1,0 +1,32 @@
+# Example Configuration for Federated Learning Simulation
+
+model:
+  input_channels: 1
+  num_classes: 10
+  learning_rate: 0.001
+  local_epochs: 1
+  batch_size: 32
+
+data:
+  data_dir: "./data"
+  num_clients: 5
+  iid: true
+
+training:
+  num_rounds: 10
+  aggregation_method: "fedavg"  # Options: fedavg, fedprox
+  save_model: true
+  model_save_path: "./models"
+  log_interval: 1
+
+logging:
+  log_level: "INFO"
+  log_file: "training.log"
+  log_dir: "./logs"
+  enable_tensorboard: false
+  tensorboard_log_dir: "./runs"
+
+ui:
+  enable_dashboard: true
+  dashboard_port: 8050
+  update_interval: 1000  # milliseconds
